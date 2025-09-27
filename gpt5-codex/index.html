@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campo Minado</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>Campo Minado</h1>
+        <p class="app__subtitle">Encontre todas as minas sem detonar nenhuma!</p>
+      </header>
+
+      <section class="controls">
+        <label for="difficulty">Dificuldade:</label>
+        <select id="difficulty" class="controls__select">
+          <option value="facil">Fácil (9x9 · 10 minas)</option>
+          <option value="medio">Médio (16x16 · 40 minas)</option>
+          <option value="dificil">Difícil (24x24 · 99 minas)</option>
+        </select>
+        <button id="new-game" class="controls__button">Novo jogo</button>
+        <div class="status">
+          <span id="mine-count" class="status__item">💣 000</span>
+          <span id="timer" class="status__item">⏱️ 000</span>
+        </div>
+      </section>
+
+      <p id="message" class="app__message" role="status" aria-live="polite"></p>
+
+      <section id="board" class="board" role="grid" aria-label="Tabuleiro do Campo Minado"></section>
+
+      <footer class="app__footer">
+        <p>
+          Clique com o botão esquerdo para revelar uma célula. Use o botão direito
+          para marcar/desmarcar uma bandeira.
+        </p>
+      </footer>
+    </main>
+
+    <template id="cell-template">
+      <button
+        class="cell"
+        type="button"
+        aria-label="Célula do tabuleiro"
+        aria-live="polite"
+        data-state="hidden"
+      ></button>
+    </template>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>

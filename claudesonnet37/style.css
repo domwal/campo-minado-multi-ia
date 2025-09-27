@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.game-info {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #eee;
+    border-radius: 4px;
+}
+
+.mines-count, .timer {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+#new-game-btn {
+    padding: 5px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#new-game-btn:hover {
+    background-color: #45a049;
+}
+
+.difficulty-selector {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.difficulty-btn {
+    padding: 5px 15px;
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.difficulty-btn:hover {
+    background-color: #0b7dda;
+}
+
+.difficulty-btn.active {
+    background-color: #0b7dda;
+    outline: 2px solid #064579;
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(10, 30px);
+    grid-template-rows: repeat(10, 30px);
+    gap: 1px;
+    margin: 0 auto;
+}
+
+.cell {
+    width: 30px;
+    height: 30px;
+    background-color: #bdbdbd;
+    border: 1px solid #7d7d7d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+}
+
+.cell:hover {
+    background-color: #a8a8a8;
+}
+
+.cell.revealed {
+    background-color: #e0e0e0;
+    cursor: default;
+}
+
+.cell.mine {
+    background-color: #f44336;
+}
+
+.cell.flagged {
+    background-color: #bdbdbd;
+}
+
+.cell.flagged::after {
+    content: '🚩';
+    font-size: 16px;
+}
+
+.cell.mine::after {
+    content: '💣';
+    font-size: 16px;
+}
+
+.cell.number-1 { color: blue; }
+.cell.number-2 { color: green; }
+.cell.number-3 { color: red; }
+.cell.number-4 { color: darkblue; }
+.cell.number-5 { color: brown; }
+.cell.number-6 { color: teal; }
+.cell.number-7 { color: black; }
+.cell.number-8 { color: gray; }
+
+#game-message {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#game-message.win {
+    background-color: #dff2bf;
+    color: #4F8A10;
+}
+
+#game-message.lose {
+    background-color: #ffbaba;
+    color: #D8000C;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    #game-board {
+        grid-template-columns: repeat(10, 25px);
+        grid-template-rows: repeat(10, 25px);
+    }
+    
+    .cell {
+        width: 25px;
+        height: 25px;
+        font-size: 12px;
+    }
+    
+    .cell.flagged::after,
+    .cell.mine::after {
+        font-size: 14px;
+    }
+}

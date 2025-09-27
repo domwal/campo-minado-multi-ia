@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>Campo Minado</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Jogo Campo Minado em JavaScript puro" />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <h1>Campo Minado</h1>
+    <div class="controls">
+      <label>Dificuldade:
+        <select id="difficulty">
+          <option value="beginner">Iniciante (9x9, 10)</option>
+          <option value="intermediate">Intermediário (16x16, 40)</option>
+          <option value="expert">Perito (30x16, 99)</option>
+          <option value="custom">Custom</option>
+        </select>
+      </label>
+      <span id="custom-controls" hidden>
+        <label>Largura <input type="number" id="custom-width" min="5" max="50" value="10"></label>
+        <label>Altura <input type="number" id="custom-height" min="5" max="30" value="10"></label>
+        <label>Minas <input type="number" id="custom-mines" min="1" max="300" value="15"></label>
+      </span>
+      <button id="new-game">Novo Jogo</button>
+      <button id="toggle-theme" aria-pressed="false" title="Alternar tema claro/escuro">🌙</button>
+    </div>
+  </header>
+
+  <section class="status-bar" aria-live="polite">
+    <div>⛳ Minas: <span id="mines-left">0</span></div>
+    <div>⏱️ Tempo: <span id="timer">0</span>s</div>
+    <div>🏁 Melhor: <span id="best-time">--</span></div>
+    <div id="message" role="status"></div>
+  </section>
+
+  <main>
+    <div id="board" class="board" role="grid" aria-label="Tabuleiro Campo Minado"></div>
+  </main>
+
+  <footer class="footer">
+    <small>Feito em JS puro. Atalhos: Setas navegam, Espaço/Enter revela, F marca bandeira.</small>
+  </footer>
+
+  <script src="src/utils.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>
